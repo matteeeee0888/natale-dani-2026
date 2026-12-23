@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Accesso Riservato · Natale 2026</title>
+  <title>Natale 2026 · Per Dani</title>
   <meta name="robots" content="noindex, nofollow" />
   <style>
     :root {
@@ -27,18 +27,15 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(600px circle at 20% 0%, rgba(245, 158, 11, 0.09), transparent 60%),
-        radial-gradient(600px circle at 85% 15%, rgba(16, 185, 129, 0.07), transparent 55%),
+        radial-gradient(640px circle at 15% 0%, rgba(245, 158, 11, 0.10), transparent 60%),
+        radial-gradient(640px circle at 85% 12%, rgba(16, 185, 129, 0.08), transparent 55%),
         var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
       line-height: 1.55;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 56px;
     }
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 700px; margin: 0 auto; }
     .topbar {
       display: flex;
       align-items: center;
@@ -47,7 +44,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 0 4px;
     }
     .dot {
@@ -60,23 +57,18 @@
       box-shadow: 0 0 10px var(--accent);
       vertical-align: middle;
     }
-    .dot.unlocked {
-      background: var(--ok);
-      box-shadow: 0 0 10px var(--ok);
-    }
+    .dot.unlocked { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
     .card {
       background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 24px;
+      padding: 26px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    @media (min-width: 600px) {
-      .card { padding: 36px 34px; }
-    }
+    @media (min-width: 600px) { .card { padding: 34px 32px; } }
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 5vw, 34px);
+      margin: 0 0 10px;
+      font-size: clamp(25px, 5vw, 33px);
       line-height: 1.15;
       letter-spacing: -0.025em;
     }
@@ -86,8 +78,8 @@
       line-height: 1.3;
       letter-spacing: -0.015em;
     }
-    p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-    .lead { color: #d1d5db; font-size: 16px; }
+    p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .lead { color: #d1d5db; font-size: 15.5px; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -101,7 +93,7 @@
       background: var(--accent-soft);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.25);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .pill.ok {
       background: var(--ok-soft);
@@ -123,42 +115,135 @@
       transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.985); }
-    .btn-primary {
-      background: #ffffff;
-      color: #09090b;
-    }
+    .btn-primary { background: #ffffff; color: #09090b; }
     .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
     .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
       border-color: var(--border-strong);
     }
     .btn-secondary:hover { border-color: rgba(255,255,255,0.35); }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* SCRATCH CARDS */
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
       margin-top: 18px;
     }
-    .progress {
+    @media (min-width: 600px) {
+      .scratch-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .scratch-slot {
       display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
+      flex-direction: column;
+      gap: 6px;
     }
-    .seg {
-      height: 4px;
-      flex: 1;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.1);
+    .scratch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .scratch-badge {
+      font-weight: 700;
+      color: #fcd34d;
+    }
+    .scratch-badge.done { color: #6ee7b7; }
+    .scratch-box {
+      position: relative;
+      height: 230px;
+      border-radius: 18px;
       overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.14), transparent 70%), #141720;
+      user-select: none;
+      -webkit-user-select: none;
     }
+    .scratch-box.revealed {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+    }
+    .gift-under {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 16px;
+      pointer-events: none;
+    }
+    .gift-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .gift-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .gift-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .gift-eta {
+      margin-top: 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.45s ease;
+    }
+    .scratch-canvas.gone {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .skip-link {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+    .skip-link.hidden { display: none; }
+
+    /* QUIZ */
+    .progress { display: flex; gap: 8px; margin-bottom: 20px; }
+    .seg { height: 4px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.1); }
     .seg.done { background: var(--ok); }
     .seg.active { background: var(--accent); }
-    .options {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .options { display: grid; gap: 10px; margin-top: 16px; }
     .opt {
       width: 100%;
       text-align: left;
@@ -172,7 +257,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .opt:hover { border-color: var(--border-strong); background: #1d212b; }
     .opt.right { border-color: var(--ok); background: var(--ok-soft); }
@@ -200,15 +285,10 @@
     .feedback.show { display: block; }
     .feedback.ok { background: var(--ok-soft); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; }
     .feedback.err { background: var(--err-soft); border: 1px solid rgba(244,63,94,0.3); color: #fecdd3; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin: 18px 0;
-    }
-    @media (min-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
+
+    /* UNLOCKED */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0; }
+    @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
     .mini {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -224,12 +304,7 @@
       padding: 14px 16px;
       margin-bottom: 10px;
     }
-    .step-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
+    .step-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
     .code-row {
       display: flex;
       align-items: center;
@@ -267,18 +342,8 @@
       border-radius: 14px;
       padding: 13px 16px;
     }
-    summary {
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    details ul {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text); }
+    details ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
     details li { margin-bottom: 6px; }
     .hidden { display: none !important; }
     .foot {
@@ -303,35 +368,91 @@
       padding: 0;
     }
     .fade { animation: fadeIn 0.35s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti" class="hidden"></canvas>
   <div class="wrap">
     <div class="topbar">
-      <span><span id="status-dot" class="dot"></span><span id="status-txt">Accesso bloccato</span></span>
+      <span><span id="status-dot" class="dot"></span><span id="status-txt">Fase 1 · Scarta i regali</span></span>
       <span>Natale 2026 · Dani</span>
     </div>
 
-    <!-- INTRO -->
-    <section id="view-intro" class="card fade">
-      <div class="pill">Protocollo di sblocco</div>
-      <h1>Il terzo regalo non entra in questa busta.</h1>
+    <!-- FASE 1: GRATTA I 2 REGALI -->
+    <section id="view-scratch" class="card fade">
+      <div class="pill">Consegna in arrivo · Scarta subito</div>
+      <h1>Buon Natale, Dani.</h1>
       <p class="lead">
-        Hai già scartato il suono. Hai già scartato la gravità.
+        I pacchi veri sono in viaggio (Natale e corrieri non vanno mai d'accordo), ma puoi scartarli subito qui. <strong>Gratta le due carte col dito</strong> per scoprire cosa sta arrivando sulla tua scrivania. Poi sbloccherai il terzo regalo, che invece puoi usare già oggi.
       </p>
-      <p>
-        Quello che manca vive sul tuo Mac Studio da 128 GB e sul tuo SSD esterno. Per sbloccare il pacchetto e il link permanente, risolvi tre indovinelli rapidi.
-      </p>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="startQuiz()">Inizia la verifica</button>
+
+      <div class="scratch-grid">
+        <!-- CARTA 1: MICROFONO -->
+        <div class="scratch-slot">
+          <div class="scratch-head">
+            <span>Pacco #01 · Il Suono</span>
+            <span id="badge-0" class="scratch-badge">Da grattare</span>
+          </div>
+          <div id="box-0" class="scratch-box">
+            <div class="gift-under">
+              <div class="gift-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="17" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+              </div>
+              <div class="gift-title">Microfono da Studio USB-C</div>
+              <p class="gift-desc">Voce pulita da broadcast direttamente sul Mac Studio: perfetto per call, voiceover e per il regalo #3.</p>
+              <div class="gift-eta">In arrivo a casa</div>
+            </div>
+            <canvas id="canvas-0" class="scratch-canvas"></canvas>
+          </div>
+          <button id="skip-0" class="skip-link" onclick="revealCard(0)">Rivela subito</button>
+        </div>
+
+        <!-- CARTA 2: VASO LEVITAZIONE -->
+        <div class="scratch-slot">
+          <div class="scratch-head">
+            <span>Pacco #02 · La Gravità</span>
+            <span id="badge-1" class="scratch-badge">Da grattare</span>
+          </div>
+          <div id="box-1" class="scratch-box">
+            <div class="gift-under">
+              <div class="gift-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 11V5"></path>
+                  <path d="M12 7c-2.5 0-4-1.5-4-3.5 2 0 4 1.2 4 3.5Z"></path>
+                  <path d="M12 8c2.5 0 4-1.5 4-3.5-2 0-4 1.2-4 3.5Z"></path>
+                  <polygon points="8,11 16,11 14.5,16 9.5,16"></polygon>
+                  <rect x="5" y="19" width="14" height="3" rx="1.2"></rect>
+                </svg>
+              </div>
+              <div class="gift-title">Vaso a Levitazione Magnetica</div>
+              <p class="gift-desc">Fluttua e gira davvero a mezz'aria con una piantina grassa vera. Pezzo da scrivania Silicon Valley.</p>
+              <div class="gift-eta">In arrivo a casa</div>
+            </div>
+            <canvas id="canvas-1" class="scratch-canvas"></canvas>
+          </div>
+          <button id="skip-1" class="skip-link" onclick="revealCard(1)">Rivela subito</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="align-items:center; justify-content:space-between;">
+        <span id="scratch-hint" style="font-size:13px; color:var(--muted);">Gratta entrambe le carte (0 / 2)</span>
+        <button id="btn-to-quiz" class="btn btn-primary" disabled onclick="startQuiz()">Sblocca il 3° regalo</button>
       </div>
     </section>
 
-    <!-- QUIZ -->
+    <!-- FASE 2: QUIZ CRIPTICO -->
     <section id="view-quiz" class="card fade hidden">
       <div class="progress">
         <div id="seg-0" class="seg"></div>
@@ -347,12 +468,12 @@
       </div>
     </section>
 
-    <!-- UNLOCKED -->
+    <!-- FASE 3: REGALO #3 SBLOCCATO -->
     <section id="view-unlocked" class="card fade hidden">
-      <div class="pill ok">Accesso sbloccato · Salva questa pagina</div>
-      <h1>Buon Natale, Dani.</h1>
+      <div class="pill ok">Regalo #03 sbloccato · Salva questa pagina</div>
+      <h1>Ecco il terzo pezzo, Dani.</h1>
       <p class="lead">
-        Il microfono serve a registrare campioni puliti. Il vaso fluttuante serve a tenere alta l'estetica mentre il Mac lavora. Qui sotto c'è il tuo <strong>Studio AI Locale</strong>: voce, video, B-roll e musica senza abbonamenti e senza crediti.
+        Mentre aspetti il microfono e il vaso fluttuante, questo è già tuo adesso: il tuo <strong>Studio AI Locale</strong> per il Mac Studio da 128 GB. Voce clonata, video con audio, B-roll e musica direttamente sul tuo SSD da 2 TB, senza abbonamenti e senza crediti.
       </p>
 
       <div class="btn-row">
@@ -408,47 +529,49 @@
       </div>
 
       <details>
-        <summary>Consigli rapidi per partire subito (voce, video e pianta)</summary>
+        <summary>Consigli rapidi (voce, video e nota per la pianta)</summary>
         <ul>
           <li><strong>Campione voce:</strong> registra 8-15 secondi col microfono nuovo a 15-20 cm, stanza silenziosa, esporta in WAV e passa sempre <code>--ref-testo</code> con la trascrizione esatta.</li>
-          <li><strong>Video ads in italiano:</strong> il flusso migliore è generare prima il voiceover con <code>voce</code> e poi passarlo a LTX-2.5 (audio-to-video) o Wan 2.2 S2V.</li>
-          <li><strong>Solo audio per iniziare:</strong> se vuoi provare subito solo voce e musica in 10 minuti, lancia <code>./installa.sh /Volumes/SSD --solo-audio</code>.</li>
+          <li><strong>Video ads in italiano:</strong> genera prima il voiceover con <code>voce</code> e poi passalo a LTX-2.5 (audio-to-video) o Wan 2.2 S2V.</li>
+          <li><strong>Solo audio per partire in 10 minuti:</strong> lancia <code>./installa.sh /Volumes/SSD --solo-audio</code>.</li>
           <li><strong>Nota per il vaso fluttuante:</strong> togli sempre il vaso dalla base magnetica quando bagni la pianta e rimettilo solo asciutto.</li>
         </ul>
       </details>
 
       <div class="foot">
         <span>Salva questo link nei preferiti del Mac Studio: resta sempre qui.</span>
-        <span><button class="link-btn" onclick="resetQuiz()">Rifai il quiz</button> · <strong>Matteo</strong></span>
+        <span><button class="link-btn" onclick="resetAll()">Rigioca dall'inizio</button> · <strong>Buon Natale, Matteo</strong></span>
       </div>
     </section>
   </div>
 
   <script>
+    const REVEALED = [false, false];
+
     const QUESTIONS = [
       {
         tag: "Chiave 01 / 03 · La Gravità",
-        title: "Fluttua in silenzio sulla tua scrivania, sfida la fisica e non usa batterie. Qual è l'unica cosa che non devi mai fare mentre è accesa?",
+        title: "Il vaso che hai appena scartato fluttua in silenzio senza batterie. Ma ha un unico punto debole mortale: cos'è che non devi mai fare mentre è acceso?",
         options: [
-          { k: "A", t: "Metterla vicino al Mac Studio", ok: false, msg: "Il Mac Studio regge di tutto, i magneti non lo spaventano. Riprova." },
-          { k: "B", t: "Bagnarla lasciando il vaso sulla base magnetica", ok: true, msg: "Esatto. Togli sempre il vaso quando bagni la pianta, o il peso extra la trasforma in un meteorite." },
-          { k: "C", t: "Lasciarla girare tutta la notte", ok: false, msg: "Può girare quanto vuole, non soffre di vertigini. Riprova." }
+          { k: "A", t: "Metterlo vicino al Mac Studio", ok: false, msg: "Il Mac Studio regge tutto, i magneti non lo spaventano. Riprova." },
+          { k: "B", t: "Bagnare la pianta lasciando il vaso sulla base magnetica", ok: true, msg: "Esatto. Togli sempre il vaso prima di bagnarlo, o il peso extra trasforma la pianta in un meteorite." },
+          { k: "C", t: "Lasciarlo girare tutta la notte", ok: false, msg: "Può girare quanto vuole, non soffre di vertigini. Riprova." }
         ]
       },
       {
         tag: "Chiave 02 / 03 · Il Suono",
-        title: "Hai 128 GB di memoria unificata e un microfono nuovo. Quanti secondi di voce pulita bastano per clonare una voce italiana in locale senza più pagare crediti?",
+        title: "Con il microfono nuovo e i 128 GB del tuo Mac Studio, quanti secondi di voce pulita servono per clonare una voce italiana in locale senza pagare crediti?",
         options: [
           { k: "A", t: "Circa 10 secondi", ok: true, msg: "Centrato. Dieci secondi puliti col microfono nuovo, e ElevenLabs può andare in vacanza." },
           { k: "B", t: "Almeno due ore di registrazione in studio", ok: false, msg: "Troppa fatica. Nel 2026 bastano pochissimi secondi. Riprova." },
-          { k: "C", t: "Serve comunque un abbonamento cloud mensile", ok: false, msg: "Quello era ieri. Ora gira tutto in locale sulla tua scrivania. Riprova." }
+          { k: "C", t: "Serve comunque un abbonamento cloud mensile", ok: false, msg: "Quello era ieri. Ora gira tutto sulla tua scrivania. Riprova." }
         ]
       },
       {
         tag: "Chiave 03 / 03 · Il Terzo Pezzo",
-        title: "Non ha abbonamenti, non finisce mai i crediti, vive sul tuo SSD da 2 TB e lavora mentre monti. Cos'hai appena sbloccato?",
+        title: "Non ha abbonamenti, non finisce mai i crediti, abita sul tuo SSD da 2 TB e lavora mentre monti. Cos'hai appena sbloccato?",
         options: [
-          { k: "A", t: "Un corso teorico da 40 ore", ok: false, msg: "Zero teoria noiosa: è roba già impacchettata e pronta da lanciare. Riprova." },
+          { k: "A", t: "Un corso teorico da 40 ore", ok: false, msg: "Zero teoria noiosa: è tutto già impacchettato e pronto da lanciare. Riprova." },
           { k: "B", t: "Il tuo Studio AI Locale (Voce, Video, B-roll e Musica)", ok: true, msg: "Accesso confermato. Benvenuto nel tuo Studio AI Locale." },
           { k: "C", t: "Un altro abbonamento che ti dimenticherai di disdire", ok: false, msg: "Zero abbonamenti, promesso. Riprova." }
         ]
@@ -459,22 +582,157 @@
     let locked = false;
 
     function show(id) {
-      ["view-intro", "view-quiz", "view-unlocked"].forEach(v => {
+      ["view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
     }
 
-    function setUnlockedStatus(isUnlocked) {
-      const dot = document.getElementById("status-dot");
-      const txt = document.getElementById("status-txt");
-      dot.classList.toggle("unlocked", isUnlocked);
-      txt.textContent = isUnlocked ? "Accesso sbloccato" : "Accesso bloccato";
+    function setTopStatus(text, isUnlocked) {
+      document.getElementById("status-txt").textContent = text;
+      document.getElementById("status-dot").classList.toggle("unlocked", !!isUnlocked);
     }
 
+    /* --- SCRATCH ENGINE --- */
+    function initScratch(cardIndex, labelTop, labelSub) {
+      const canvas = document.getElementById("canvas-" + cardIndex);
+      const box = document.getElementById("box-" + cardIndex);
+      const rect = box.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(rect.width, 260);
+      const h = Math.max(rect.height, 220);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.scale(dpr, dpr);
+
+      // Metallic brushed foil
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      if (cardIndex === 0) {
+        grad.addColorStop(0, "#3f3a2c");
+        grad.addColorStop(0.35, "#786843");
+        grad.addColorStop(0.55, "#b59a5b");
+        grad.addColorStop(0.8, "#6a5c3a");
+        grad.addColorStop(1, "#332e22");
+      } else {
+        grad.addColorStop(0, "#243433");
+        grad.addColorStop(0.35, "#3b5f58");
+        grad.addColorStop(0.55, "#5d998c");
+        grad.addColorStop(0.8, "#35544e");
+        grad.addColorStop(1, "#1e2a29");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle diagonal shimmer lines
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 14) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h, h);
+        ctx.stroke();
+      }
+
+      // Label text on foil
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(labelTop, w / 2, h / 2 - 6);
+      ctx.fillStyle = "rgba(255,255,255,0.68)";
+      ctx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(labelSub, w / 2, h / 2 + 16);
+
+      let drawing = false;
+      let last = null;
+      let strokes = 0;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      function scratchTo(p) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 42;
+        ctx.beginPath();
+        if (last) {
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        } else {
+          ctx.arc(p.x, p.y, 21, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        last = p;
+        strokes++;
+        if (strokes % 10 === 0) checkProgress();
+      }
+
+      function checkProgress() {
+        if (REVEALED[cardIndex]) return;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        const step = 32; // fast sample
+        for (let i = 3; i < data.length; i += 4 * step) {
+          total++;
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / total >= 0.42) {
+          revealCard(cardIndex);
+        }
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (REVEALED[cardIndex]) return;
+        canvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        last = null;
+        scratchTo(getPos(e));
+      };
+      canvas.onpointermove = (e) => {
+        if (!drawing || REVEALED[cardIndex]) return;
+        scratchTo(getPos(e));
+      };
+      canvas.onpointerup = () => {
+        drawing = false;
+        last = null;
+        checkProgress();
+      };
+      canvas.onpointercancel = () => { drawing = false; last = null; };
+    }
+
+    function revealCard(i) {
+      if (REVEALED[i]) return;
+      REVEALED[i] = true;
+      document.getElementById("canvas-" + i).classList.add("gone");
+      document.getElementById("box-" + i).classList.add("revealed");
+      const badge = document.getElementById("badge-" + i);
+      badge.textContent = "Scartato";
+      badge.classList.add("done");
+      document.getElementById("skip-" + i).classList.add("hidden");
+
+      const count = REVEALED.filter(Boolean).length;
+      const hint = document.getElementById("scratch-hint");
+      const btn = document.getElementById("btn-to-quiz");
+      if (count === 2) {
+        hint.textContent = "Entrambi scartati! Ora tocca al 3° regalo.";
+        hint.style.color = "#6ee7b7";
+        btn.disabled = false;
+      } else {
+        hint.textContent = "Gratta anche l'altra carta (" + count + " / 2)";
+      }
+    }
+
+    /* --- QUIZ --- */
     function startQuiz() {
       idx = 0;
+      setTopStatus("Fase 2 · Verifica 3 chiavi", false);
       renderQuestion();
       show("view-quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderQuestion() {
@@ -491,7 +749,7 @@
       fb.textContent = "";
       const nextBtn = document.getElementById("btn-next");
       nextBtn.classList.add("hidden");
-      nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Sblocca il regalo" : "Prossima chiave";
+      nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Sblocca il 3° regalo" : "Prossima chiave";
 
       const box = document.getElementById("q-options");
       box.innerHTML = "";
@@ -526,16 +784,72 @@
         idx++;
         renderQuestion();
       } else {
-        try { localStorage.setItem("dani_natale_2026_unlocked", "1"); } catch (e) {}
-        setUnlockedStatus(true);
+        try { localStorage.setItem("dani_natale_2026_v2", "1"); } catch (e) {}
+        setTopStatus("Accesso sbloccato", true);
         show("view-unlocked");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        launchConfetti();
       }
     }
 
-    function resetQuiz() {
-      try { localStorage.removeItem("dani_natale_2026_unlocked"); } catch (e) {}
-      setUnlockedStatus(false);
-      show("view-intro");
+    function launchConfetti() {
+      const c = document.getElementById("confetti");
+      c.classList.remove("hidden");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const ctx = c.getContext("2d");
+      const colors = ["#f59e0b", "#10b981", "#ffffff", "#fcd34d", "#6ee7b7"];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2.5 + Math.random() * 3.5,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.15,
+        col: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 140) requestAnimationFrame(tick);
+        else c.classList.add("hidden");
+      }
+      tick();
+    }
+
+    function resetAll() {
+      try { localStorage.removeItem("dani_natale_2026_v2"); } catch (e) {}
+      REVEALED[0] = false;
+      REVEALED[1] = false;
+      [0, 1].forEach(i => {
+        document.getElementById("canvas-" + i).classList.remove("gone");
+        document.getElementById("box-" + i).classList.remove("revealed");
+        const b = document.getElementById("badge-" + i);
+        b.textContent = "Da grattare";
+        b.classList.remove("done");
+        document.getElementById("skip-" + i).classList.remove("hidden");
+      });
+      const hint = document.getElementById("scratch-hint");
+      hint.textContent = "Gratta entrambe le carte (0 / 2)";
+      hint.style.color = "var(--muted)";
+      document.getElementById("btn-to-quiz").disabled = true;
+      setTopStatus("Fase 1 · Scarta i regali", false);
+      show("view-scratch");
+      requestAnimationFrame(() => {
+        initScratch(0, "GRATTA QUI", "Pacco #01 · Il Suono");
+        initScratch(1, "GRATTA QUI", "Pacco #02 · La Gravità");
+      });
     }
 
     function copyText(id, btn) {
@@ -558,10 +872,16 @@
 
     (function init() {
       let unlocked = false;
-      try { unlocked = localStorage.getItem("dani_natale_2026_unlocked") === "1"; } catch (e) {}
+      try { unlocked = localStorage.getItem("dani_natale_2026_v2") === "1"; } catch (e) {}
       if (unlocked) {
-        setUnlockedStatus(true);
+        setTopStatus("Accesso sbloccato", true);
         show("view-unlocked");
+      } else {
+        show("view-scratch");
+        requestAnimationFrame(() => {
+          initScratch(0, "GRATTA QUI", "Pacco #01 · Il Suono");
+          initScratch(1, "GRATTA QUI", "Pacco #02 · La Gravità");
+        });
       }
     })();
   </script>
