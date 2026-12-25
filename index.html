@@ -474,7 +474,7 @@
       <div class="pill ok">Regalo #03 sbloccato · Salva questa pagina</div>
       <h1>Ecco il terzo pezzo, Dani.</h1>
       <p class="lead">
-        Mentre aspetti il microfono e il vaso fluttuante, questo è già tuo adesso: il tuo <strong>Studio AI Locale</strong> per il Mac Studio da 128 GB. Voce clonata, video con audio, B-roll e musica direttamente sul tuo SSD da 2 TB, senza abbonamenti e senza crediti.
+        Mentre aspetti il microfono e il vaso fluttuante, questo è già tuo adesso: il tuo <strong>Studio AI Locale</strong> per il Mac Studio da 128 GB. LLM testuale privato (Qwen 3.5 122B), voce clonata, video con audio, B-roll e musica direttamente sul tuo SSD da 2 TB, senza abbonamenti e senza mandare dati sul cloud.
       </p>
 
       <div class="btn-row">
@@ -483,6 +483,10 @@
       </div>
 
       <div class="grid-2">
+        <div class="mini" style="grid-column: 1 / -1;">
+          <b>LLM testuale privato: Qwen 3.5 (122B-A10B via Ollama)</b>
+          <span>Il top open-weight su Mac Studio 128 GB: ragionamento, copy in italiano, strategia e codice 100% offline. In alternativa interfaccia grafica con LM Studio.</span>
+        </div>
         <div class="mini">
           <b>Voce clonata (livello ElevenLabs)</b>
           <span>VoxCPM2, Qwen3-TTS e Chatterbox V3 in italiano. Bastano 10 secondi registrati col microfono nuovo.</span>
@@ -518,7 +522,11 @@
       </div>
 
       <div class="step-box">
-        <div class="step-title">3. Apri un nuovo Terminale e usa i due comandi</div>
+        <div class="step-title">3. Apri un nuovo Terminale e usa i tre comandi</div>
+        <div class="code-row">
+          <code id="cmd-chat">chat</code>
+          <button class="copy-btn" onclick="copyText('cmd-chat', this)">Copia</button>
+        </div>
         <div class="code-row">
           <code id="cmd-video">studio-video</code>
           <button class="copy-btn" onclick="copyText('cmd-video', this)">Copia</button>
